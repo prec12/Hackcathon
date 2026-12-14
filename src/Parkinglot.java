@@ -55,6 +55,7 @@ public class ParkingLot {
 		this.id = id;
 		
 		ArrayList<ParkingSpot> parkingSpots = new ArrayList<ParkingSpot>();
+		
 		int spotId = 0;
 		
 		try {
@@ -70,6 +71,7 @@ public class ParkingLot {
 				parkingSpots.add(new ParkingSpot(true, Vehicle.Size.LARGE, spotId, name));
 				spotId ++;
 			}
+			this.ParkingSpots = parkingSpots;
 		} catch (Exception e) {
 			System.out.println("Failed to create spot");
 		}
