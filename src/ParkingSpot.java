@@ -1,3 +1,4 @@
+import vehicle.InvalidVehicleData;
 import vehicle.Vehicle;
 import vehicle.Vehicle.Size;
 
@@ -5,9 +6,13 @@ public class ParkingSpot {
     private Boolean avaliable;
     private String licensePlate = null;
     private Vehicle.Size size;
-    private int id = 0;
+    private int id;
 
-    public void setId(int id) {
+    public void setId(int id) throws InvalidSpotData {
+        String rawInput = Integer.toString(id);
+        if (rawInput.isEmpty()) {
+            throw new InvalidSpotData("Spot ID cannot be empty");
+        }
         this.id = id;
     }
 
@@ -19,31 +24,43 @@ public class ParkingSpot {
         return size;
     }
 
-    public void setSize(Vehicle.Size size) {
+    public void setSize(Vehicle.Size size) throws InvalidSpotData {
+        if (size == null) {
+            throw new InvalidSpotData("Spot size cannot be null");
+        }
         this.size = size;
+    }
+
+    public int getId() {
+        return this.id;
+    }
+
+    public Vehicle.Size getSize() {
+        return size;
+    }
+
+    public ParkingSpot(Boolean avaliable, Size size, int id) throws InvalidSpotData {
+        String rawInput = Integer.toString(id);
+        if (size == null) {
+            throw new InvalidSpotData("Spot size cannot be null");
+        }
+        if (rawInput.isEmpty()) {
+            throw new InvalidSpotData("Spot ID cannot be empty");
+        }
+        this.avaliable = avaliable;
+        this.size = size;
+        this.id = id;
     }
 
     public Boolean getAvaliable() {
         return avaliable;
     }
 
-    public enum SpotType {
-        SMALL, MEDIUM, LARGE
-    }
-
-    public ParkingSpot(Boolean avaliable, Size size, int id) {
-        this.avaliable = avaliable;
-        this.size = size;
-        this.id = id;
-    }
-
-    public String getLicensePlate() {
-        return licensePlate;
-    }
-
-    public ParkingSpot(int id, SpotType type) {
-        this.id = id;
-        this.type = type;
+    public void setLicensePlate(String licensePlate) throws InvalidVehicleData {
+        if (licensePlate.isEmpty()) {
+            throw new InvalidVehicleData("License plate cannot be empty");
+        }
+        this.licensePlate = licensePlate;
     }
 
     public void EnterSpot(Vehicle vehicle) {
