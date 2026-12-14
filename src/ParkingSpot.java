@@ -1,53 +1,58 @@
+import vehicle.Vehicle;
+import vehicle.Vehicle.Size;
+
 public class ParkingSpot {
+    private Boolean avaliable;
+    private String licensePlate = null;
+    private Vehicle.Size size;
+    private int id = 0;
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getId() {
+        return this.id;
+    }
+
+    public Vehicle.Size getSize() {
+        return size;
+    }
+
+    public void setSize(Vehicle.Size size) {
+        this.size = size;
+    }
+
+    public Boolean getAvaliable() {
+        return avaliable;
+    }
 
     public enum SpotType {
         SMALL, MEDIUM, LARGE
     }
 
-    private final int id;
-    private final SpotType type;
-    private String licensePlate;
-
-    public ParkingSpot(int id, SpotType type) {
+    public ParkingSpot(Boolean avaliable, Size size, int id) {
+        this.avaliable = avaliable;
+        this.size = size;
         this.id = id;
-        this.type = type;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public SpotType getType() {
-        return type;
     }
 
     public String getLicensePlate() {
         return licensePlate;
     }
 
-    public boolean isAvailable() {
-        return licensePlate == null;
+    public ParkingSpot(int id, SpotType type) {
+        this.id = id;
+        this.type = type;
     }
 
-    public boolean canFit(SpotType vehicleSize) {
-        return isAvailable() && type.ordinal() >= vehicleSize.ordinal();
+    public void EnterSpot(Vehicle vehicle) {
+        this.avaliable = false;
+        this.licensePlate = vehicle.getPlate();
     }
 
-    public boolean park(String plate) {
-        if (!isAvailable())
-            return false;
-        licensePlate = plate;
-        return true;
-    }
-
-    public String leave() {
-        String plate = licensePlate;
-        licensePlate = null;
-        return plate;
-    }
-
-    @Override
-    public String toString() {
-        return "Spot " + id + " [" + type + "] " + (isAvailable() ? "available" : "occupied by " + licensePlate);
+    public void ExitSpot() {
+        this.avaliable = true;
+        this.licensePlate = null;
     }
 }
