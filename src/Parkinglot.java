@@ -1,62 +1,72 @@
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
-public class Parkinglot {
+import vehicle.Vehicle;
 
-	private final String name;
-	private final List<ParkingSpot> spots = new ArrayList<>();
-	private final Map<String, ParkingSpot> parkedCars = new HashMap<>();
-
-	public Parkinglot(String name, int small, int medium, int large) {
-		this.name = name;
-		int id = 1;
-		for (int i = 0; i < small; i++) spots.add(new ParkingSpot(id++, ParkingSpot.SpotType.SMALL));
-		for (int i = 0; i < medium; i++) spots.add(new ParkingSpot(id++, ParkingSpot.SpotType.MEDIUM));
-		for (int i = 0; i < large; i++) spots.add(new ParkingSpot(id++, ParkingSpot.SpotType.LARGE));
+public class ParkingLot {
+	public String getName() {
+		return name;
 	}
 
-	/** Parks in the smallest free spot that fits. Returns the spot, or null if none is available. */
-	public ParkingSpot park(String plate, ParkingSpot.SpotType size) {
-		if (parkedCars.containsKey(plate)) {
-			System.out.println(plate + " is already parked.");
-			return null;
-		}
-		for (ParkingSpot spot : spots) { // spots are ordered small -> large
-			if (spot.canFit(size)) {
-				spot.park(plate);
-				parkedCars.put(plate, spot);
-				return spot;
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+
+	public int getId() {
+		return id;
+	}
+
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+
+	public ArrayList<ParkingSpot> getParkingSpots() {
+		return ParkingSpots;
+	}
+
+
+	public void setParkingSpots(ArrayList<ParkingSpot> parkingSpots) {
+		ParkingSpots = parkingSpots;
+	}
+
+
+	public String name;
+	public int id;
+	
+	public ArrayList<ParkingSpot> ParkingSpots;
+	
+	
+	public ArrayList<ParkingSpot> GetAvaliableSpots(Vehicle.Size size) {
+		ArrayList<ParkingSpot> avaliableSpots = new ArrayList<ParkingSpot>();
+		for (ParkingSpot parkingSpot : ParkingSpots) {
+			if (parkingSpot.getAvaliable() && parkingSpot.getSize() == size) {
+				avaliableSpots.add(parkingSpot);
 			}
 		}
-		return null;
+		return avaliableSpots;
 	}
 
-	/** Frees the spot used by this plate. Returns true if the car was found. */
-	public boolean leave(String plate) {
-		ParkingSpot spot = parkedCars.remove(plate);
-		if (spot == null) return false;
-		spot.leave();
-		return true;
-	}
 
-	public ParkingSpot findCar(String plate) {
-		return parkedCars.get(plate);
-	}
-
-	public int availableSpots() {
-		int count = 0;
-		for (ParkingSpot s : spots) if (s.isAvailable()) count++;
-		return count;
-	}
-
-	public boolean isFull() {
-		return availableSpots() == 0;
-	}
-
-	public void printStatus() {
-		System.out.println("== " + name + ": " + availableSpots() + "/" + spots.size() + " free ==");
-		for (ParkingSpot s : spots) System.out.println("  " + s);
-	}
+	public ParkingLot(String name, int id, int smallSpotCount, int mediumSpotCount, int largeSpotCount) {
+		this.name = name;
+		this.id = id;
+		
+		ArrayList<ParkingSpot> parkingSpots = new ArrayList<ParkingSpot>();
+		int spotId = 0;
+		for (int i = 0; i < smallSpotCount; i++) {
+			parkingSpots.add(new ParkingSpot(true, Vehicle.Size.SMALL, spotId));
+			spotId ++;
+		}
+		for (int i = 0; i < mediumSpotCount; i++) {
+			parkingSpots.add(new ParkingSpot(true, Vehicle.Size.MEDIUM, spotId));
+			spotId ++;
+		}
+		for (int i = 0; i < largeSpotCount; i++) {
+			parkingSpots.add(new ParkingSpot(true, Vehicle.Size.LARGE, spotId));
+			spotId ++;
+		}
+	};
 }
