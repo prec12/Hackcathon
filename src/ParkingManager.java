@@ -4,6 +4,7 @@ import java.util.concurrent.ExecutionException;
 
 import vehicle.Vehicle;
 
+
 public class ParkingManager {
 	public ArrayList<ParkingLot> parkingLots = new ArrayList<ParkingLot>();
 
@@ -17,10 +18,10 @@ public class ParkingManager {
 	}
 	
 	
-	public ParkingSpot FindSpot(Vehicle vehicle) throws InterruptedException, ExecutionException {
+	public ParkingSpot FindSpot(Vehicle vehicle) throws InterruptedException, ExecutionException, NoSpotAvaliable {
 		
 		ArrayList<CompletableFuture<ArrayList<ParkingSpot>>> futures = new ArrayList<CompletableFuture<ArrayList<ParkingSpot>>>();
-		ArrayList<ParkingSpot> avaliableSpots = new ArrayList();
+		ArrayList<ParkingSpot> avaliableSpots = new ArrayList<ParkingSpot>();
 		
 		for (ParkingLot lot : this.parkingLots) {
 			CompletableFuture<ArrayList<ParkingSpot>> future = CompletableFuture.supplyAsync(() -> {
@@ -35,6 +36,9 @@ public class ParkingManager {
 			avaliableSpots.addAll(spots);
 		}
 		
+		if (avaliableSpots.isEmpty()) {
+			throw new NoSpotAvaliable("No spots avaliable");
+		}
 		return avaliableSpots.get(0);
 		
 	}
