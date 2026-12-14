@@ -55,15 +55,18 @@ public class ParkingLot {
 		this.id = id;
 		
 		ArrayList<ParkingSpot> parkingSpots = new ArrayList<ParkingSpot>();
-		
+		int spotId = 0;
 		for (int i = 0; i < smallSpotCount; i++) {
-			parkingSpots.add(new ParkingSpot(true, Vehicle.Size.SMALL));
+			parkingSpots.add(new ParkingSpot(true, Vehicle.Size.SMALL, spotId));
+			spotId ++;
 		}
 		for (int i = 0; i < mediumSpotCount; i++) {
-			parkingSpots.add(new ParkingSpot(true, Vehicle.Size.MEDIUM));
+			parkingSpots.add(new ParkingSpot(true, Vehicle.Size.MEDIUM, spotId));
+			spotId ++;
 		}
 		for (int i = 0; i < largeSpotCount; i++) {
-			parkingSpots.add(new ParkingSpot(true, Vehicle.Size.LARGE));
+			parkingSpots.add(new ParkingSpot(true, Vehicle.Size.LARGE, spotId));
+			spotId ++;
 		}
 	};
 }

@@ -5,6 +5,15 @@ public class ParkingSpot {
 	private Boolean avaliable;
 	private String licensePlate = null;
 	private Vehicle.Size size;
+	private int id = 0;
+	
+	public void setId(int id) {
+		this.id = id;
+	}
+	
+	public int getId() {
+		return this.id;
+	}
 	
 	public Vehicle.Size getSize() {
 		return size;
@@ -22,9 +31,10 @@ public class ParkingSpot {
 		this.avaliable = avaliable;
 	}
 
-	public ParkingSpot(Boolean avaliable, Size size) {
+	public ParkingSpot(Boolean avaliable, Size size, int id) {
 		this.avaliable = avaliable;
 		this.size = size;
+		this.id = id;
 	}
 
 	public String getLicensePlate() {
