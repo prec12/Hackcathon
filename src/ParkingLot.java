@@ -56,17 +56,22 @@ public class ParkingLot {
 		
 		ArrayList<ParkingSpot> parkingSpots = new ArrayList<ParkingSpot>();
 		int spotId = 0;
-		for (int i = 0; i < smallSpotCount; i++) {
-			parkingSpots.add(new ParkingSpot(true, Vehicle.Size.SMALL, spotId));
-			spotId ++;
-		}
-		for (int i = 0; i < mediumSpotCount; i++) {
-			parkingSpots.add(new ParkingSpot(true, Vehicle.Size.MEDIUM, spotId));
-			spotId ++;
-		}
-		for (int i = 0; i < largeSpotCount; i++) {
-			parkingSpots.add(new ParkingSpot(true, Vehicle.Size.LARGE, spotId));
-			spotId ++;
+		
+		try {
+			for (int i = 0; i < smallSpotCount; i++) {
+				parkingSpots.add(new ParkingSpot(true, Vehicle.Size.SMALL, spotId, name));
+				spotId ++;
+			}
+			for (int i = 0; i < mediumSpotCount; i++) {
+				parkingSpots.add(new ParkingSpot(true, Vehicle.Size.MEDIUM, spotId, name));
+				spotId ++;
+			}
+			for (int i = 0; i < largeSpotCount; i++) {
+				parkingSpots.add(new ParkingSpot(true, Vehicle.Size.LARGE, spotId, name));
+				spotId ++;
+			}
+		} catch (Exception e) {
+			System.out.println("Failed to create spot");
 		}
 	};
 }

@@ -7,7 +7,12 @@ public class ParkingSpot {
     private String licensePlate = null;
     private Vehicle.Size size;
     private int id;
-
+    private String lotName;
+    
+    public String getLotName() {
+    	return this.lotName;
+    }
+    
     public void setId(int id) throws InvalidSpotData {
         String rawInput = Integer.toString(id);
         if (rawInput.isEmpty()) {
@@ -31,15 +36,10 @@ public class ParkingSpot {
         this.size = size;
     }
 
-    public int getId() {
-        return this.id;
-    }
 
-    public Vehicle.Size getSize() {
-        return size;
-    }
 
-    public ParkingSpot(Boolean avaliable, Size size, int id) throws InvalidSpotData {
+
+    public ParkingSpot(Boolean avaliable, Size size, int id, String lotName) throws InvalidSpotData {
         String rawInput = Integer.toString(id);
         if (size == null) {
             throw new InvalidSpotData("Spot size cannot be null");
@@ -50,6 +50,7 @@ public class ParkingSpot {
         this.avaliable = avaliable;
         this.size = size;
         this.id = id;
+        this.lotName = lotName;
     }
 
     public Boolean getAvaliable() {

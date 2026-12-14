@@ -1,4 +1,6 @@
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 
@@ -7,6 +9,7 @@ import vehicle.Vehicle;
 
 public class ParkingManager {
 	public ArrayList<ParkingLot> parkingLots = new ArrayList<ParkingLot>();
+	private Map<String, ParkingSpot> occupiedSpots = new HashMap();
 
 	public ParkingManager() {
 		ParkingLot p1 = new ParkingLot("P1", 1, 45, 34, 12);
@@ -18,7 +21,7 @@ public class ParkingManager {
 	}
 	
 	
-	public ParkingSpot FindSpot(Vehicle vehicle) throws InterruptedException, ExecutionException, NoSpotAvaliable {
+	public void FindSpot(Vehicle vehicle) throws InterruptedException, ExecutionException, NoSpotAvaliable {
 		
 		ArrayList<CompletableFuture<ArrayList<ParkingSpot>>> futures = new ArrayList<CompletableFuture<ArrayList<ParkingSpot>>>();
 		ArrayList<ParkingSpot> avaliableSpots = new ArrayList<ParkingSpot>();
@@ -37,9 +40,17 @@ public class ParkingManager {
 		}
 		
 		if (avaliableSpots.isEmpty()) {
-			throw new NoSpotAvaliable("No spots avaliable");
+			System.out.println("No spots avaliable.");
+			return;
 		}
-		return avaliableSpots.get(0);
+		
+		System.out.println("Parking spot found");
+		ParkingSpot chosenSpot = avaliableSpots.get(0);
+		System.out.println("Your spot is in lot " + chosenSpot.getLotName());
+		
+		// occupy the spot
+		chosenSpot.EnterSpot(vehicle);
+		this.occupiedSpots.put(vehicle.getPlate(), chosenSpot);
 		
 	}
 	
