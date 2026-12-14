@@ -1,6 +1,6 @@
 Project Description - Smart Parking Allocation System. This system takes a user's vehicle license plate and vehicle size. It then searches concurrently for available spots within three separate parking lots. When an available spot is found the system returns the parking lot and spot number.
 
-Project Language - Java. We chose java because it is an object oriented programming language with a simple concurrency implementation. Our programming benefits from an object oriented approach.
+Project Language - Java. We chose java because it is an object oriented programming language with a simple concurrency implementation. Our program benefits from an object oriented approach.
 
 Classes:
 ParkingSystem - Main class, asks user to enter vehicle information
