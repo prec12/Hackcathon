@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 
+import vehicle.Vehicle;
+
 public class ParkingLot {
 	public String getName() {
 		return name;
@@ -37,13 +39,31 @@ public class ParkingLot {
 	public ArrayList<ParkingSpot> ParkingSpots;
 	
 	
-	public ArrayList<ParkingSpot> GetAvaliableSpots(Size ) {
+	public ArrayList<ParkingSpot> GetAvaliableSpots(Vehicle.Size size) {
 		ArrayList<ParkingSpot> avaliableSpots = new ArrayList<ParkingSpot>();
 		for (ParkingSpot parkingSpot : ParkingSpots) {
-			if (parkingSpot.getAvaliable()) {
+			if (parkingSpot.getAvaliable() && parkingSpot.getSize() == size) {
 				avaliableSpots.add(parkingSpot);
 			}
 		}
 		return avaliableSpots;
+	}
+
+
+	public ParkingLot(String name, int id, int smallSpotCount, int mediumSpotCount, int largeSpotCount) {
+		this.name = name;
+		this.id = id;
+		
+		ArrayList<ParkingSpot> parkingSpots = new ArrayList<ParkingSpot>();
+		
+		for (int i = 0; i < smallSpotCount; i++) {
+			parkingSpots.add(new ParkingSpot(true, Vehicle.Size.SMALL));
+		}
+		for (int i = 0; i < mediumSpotCount; i++) {
+			parkingSpots.add(new ParkingSpot(true, Vehicle.Size.MEDIUM));
+		}
+		for (int i = 0; i < largeSpotCount; i++) {
+			parkingSpots.add(new ParkingSpot(true, Vehicle.Size.LARGE));
+		}
 	};
 }
